@@ -13,6 +13,7 @@ enum HarnessReaderContractTests {
         openCodeGolden(suite)
         copilotGolden(suite)
         cursorGolden(suite)
+        antigravityGolden(suite)
     }
 
     private static func line(_ json: String) -> Data { Data(json.utf8) }
@@ -166,5 +167,17 @@ enum HarnessReaderContractTests {
         suite.expect(reader.parse(end, state: &state, now: now)
                         == [.turnEnded(now, completed: true, duration: nil)] && !state.turnOpen,
                      "a Cursor turn_ended finishes its turn")
+    }
+
+    private static func antigravityGolden(_ suite: TestSuite) {
+        let now = Date(timeIntervalSince1970: 0)
+        var state = AgentLogState()
+        let reader = AgentProvider.antigravity.reader
+        let prompt = line(#"{"event":"turnBegan","session_id":"s_ag_1","project":"test","model":"gemini-2.5-pro","timestamp":1790088000}"#)
+        let began = reader.parse(prompt, state: &state, now: now)
+        let expectedDate = Date(timeIntervalSince1970: 1_790_088_000)
+        suite.expect(began.first == .turnBegan(expectedDate),
+                     "an Antigravity prompt opens its turn")
+    }
     }
 }
