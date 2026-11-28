@@ -179,5 +179,4 @@ enum HarnessReaderContractTests {
         suite.expect(began.first == .turnBegan(expectedDate),
                      "an Antigravity prompt opens its turn")
     }
-    }
 }
